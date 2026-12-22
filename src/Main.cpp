@@ -1,12 +1,19 @@
 #include <iostream>
-#include "Scene.h"
+#include "Game.h"
 
 int main(){
 
-    Scene scene;
-    GameObject* newOjb = scene.createGameObject("Testing");
-    GameObject* newObj2 = scene.createGameObject("Testing2", newOjb->getTransform() );
+    Game game;
 
-    std::cout << "Obj with name " << newObj2->getName() << " has as parent " << newObj2->getTransform()->getParent()->getGameObject()->getName() << std::endl;
+    if( game.Init() != 1 ) return -1;
+
+    if( game.Start() != 1 ) return -2;
+
+    int loopResult = 1;
+    do{
+        loopResult = game.Loop();
+    }while(loopResult == 1);
+
+    game.Stop();
 
 }

@@ -1,4 +1,6 @@
 #include "Transform.h"
+#include <iostream>
+#include "GameObject.h"
 
 Transform::Transform( GameObject* owner, Transform* parent ) : Component(owner) {
 
@@ -8,4 +10,24 @@ Transform::Transform( GameObject* owner, Transform* parent ) : Component(owner) 
 
 Transform* Transform::getParent(){
     return this->m_parent;
+}
+
+void Transform::SetPosition( Vector3* newPosition ){
+
+    this->m_position = *newPosition;
+
+}
+
+void Transform::SetPosition( float x, float y, float z ){
+
+    this->m_position.x = x;
+    this->m_position.y = y;
+    this->m_position.z = z;
+
+}
+
+Vector3* Transform::GetPosition(){
+
+    return &this->m_position;
+
 }

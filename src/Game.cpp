@@ -1,0 +1,41 @@
+#include "Game.h"
+#include <iostream>
+#include <memory>
+#include "./components/ObjectMover.h"
+
+int Game::Init(){
+
+    //Prepare and read from file probably?
+
+    return 1;
+
+}
+
+int Game::Start(){
+
+    GameObject* myObj = scene.createGameObject("Testing");
+    myObj->AddComponent<ObjectMover>(5);
+
+    for( auto& eachGO : scene.objects ){
+        eachGO.get()->Start();
+    }
+
+    return 1;
+
+}
+
+int Game::Loop(){
+
+    for( auto& eachGO : scene.objects ){
+        eachGO.get()->Update();
+    }
+
+    return 0;
+
+}
+
+int Game::Stop(){
+
+    return 1;
+
+}

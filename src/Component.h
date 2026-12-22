@@ -1,5 +1,7 @@
 #pragma once
 
+#include <iostream>
+
 class GameObject;
 
 class Component{
@@ -9,7 +11,7 @@ private:
 
 public:
 
-    Component( GameObject* owner ) : m_gameobject(owner){};
+    Component( GameObject* owner );
 
     virtual void Start(){
     }
