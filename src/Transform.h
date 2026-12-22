@@ -1,9 +1,10 @@
 #pragma once
 
+#include "Component.h"
 #include "Vector3.h"
 #include "Quaternion.h"
 
-class Transform{
+class Transform : public Component{
 
 private:
     Transform* m_parent = nullptr;
@@ -12,12 +13,14 @@ private:
     Vector3 m_scale;
 
 public:
+    Transform( GameObject* owner );
+    Transform( GameObject* owner, Transform* parent );
 
-    Transform();
+    void SetPosition( Vector3* newPosition );
+    void SetPosition( float x, float y, float z );
 
-    void SetPosition( Vector3& newPosition );
-    void SetPosition( float& x, float& y, float& z );
+    Vector3* GetPosition();
 
-    Vector3& GetPosition();
+    Transform* getParent();
 
 };

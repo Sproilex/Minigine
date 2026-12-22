@@ -1,10 +1,18 @@
 #include "GameObject.h"
 #include <iostream>
 
-GameObject::GameObject( const char* name ) : 
-    m_name(name)
+GameObject::GameObject( Scene* owner, const char* name, Transform* parent ) :
+    m_sceneOwner(owner),m_transform(Transform(this, parent)), m_name(name)
 {
 
     std::cout << "Gameobject created with name " << name << std::endl;
 
+}
+
+Transform* GameObject::getTransform(){
+    return &this->m_transform;
+}
+
+std::string& GameObject::getName(){
+    return this->m_name;
 }

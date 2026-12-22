@@ -5,6 +5,4 @@ class Vector3{
 public:
     float x,y,z;
 
-    Vector3( Vector3& other );
-
 };

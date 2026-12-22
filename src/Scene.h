@@ -2,13 +2,14 @@
 
 #include "GameObject.h"
 #include <vector>
+#include <memory>
 
 class Scene{
 
 public:
-    std::vector<GameObject> objects;
+    std::vector< std::unique_ptr<GameObject> > objects;
 
 public:
-    GameObject* createGameObject(const char* name);
+    GameObject* createGameObject( const char* name, Transform* parent = nullptr );
 
 };
