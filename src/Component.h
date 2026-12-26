@@ -13,6 +13,10 @@ public:
 
     Component( GameObject* owner );
 
+    virtual void Awake(){
+        
+    }
+
     virtual void Start(){
     }
 

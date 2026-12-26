@@ -15,6 +15,11 @@ std::string& GameObject::getName(){
     return this->m_name;
 }
 
+void GameObject::Awake(){
+    for( auto& component : _components )
+            component.get()->Awake();
+}
+
 void GameObject::Start(){
     for( auto& component : _components )
             component.get()->Start();

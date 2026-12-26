@@ -26,6 +26,8 @@ public:
 
     Transform& getTransform();
 
+    virtual void Awake();
+
     virtual void Start();
 
     virtual void Update();
