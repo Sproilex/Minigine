@@ -16,11 +16,11 @@ public:
     Transform( GameObject* owner );
     Transform( GameObject* owner, Transform* parent );
 
-    void SetPosition( Vector3* newPosition );
+    void SetPosition( const Vector3& newPosition );
     void SetPosition( float x, float y, float z );
 
-    Vector3* GetPosition();
+    Vector3& GetPosition();
 
-    Transform* getParent();
+    Transform& getParent();
 
 };

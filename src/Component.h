@@ -19,6 +19,6 @@ public:
     virtual void Update(){
     }
 
-    GameObject* getGameObject();
+    GameObject& getGameObject();
 
 };

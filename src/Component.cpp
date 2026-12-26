@@ -5,6 +5,6 @@
 Component::Component(GameObject* owner) : m_gameobject(owner){
 }
 
-GameObject* Component::getGameObject(){
-    return this->m_gameobject;
+GameObject& Component::getGameObject(){
+    return *this->m_gameobject;
 }

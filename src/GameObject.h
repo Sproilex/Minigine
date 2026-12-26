@@ -24,7 +24,7 @@ public:
 
     std::string& getName();
 
-    Transform* getTransform();
+    Transform& getTransform();
 
     virtual void Start();
 

@@ -7,8 +7,8 @@ GameObject::GameObject( Scene* owner, const char* name, Transform* parent ) :
     std::cout << "Gameobject created with name " << name << std::endl;
 }
 
-Transform* GameObject::getTransform(){
-    return &this->m_transform;
+Transform& GameObject::getTransform(){
+    return this->m_transform;
 }
 
 std::string& GameObject::getName(){
