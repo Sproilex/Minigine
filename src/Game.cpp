@@ -3,13 +3,14 @@
 #include <memory>
 #include "./components/ObjectMover.h"
 
-int Game::Init(){
+int Game::Init( GameOptions& options ){
 
-    //Prepare and read from file probably?
+    options.Headless = true;
 
     return 1;
 
 }
+
 
 int Game::Start(){
 
