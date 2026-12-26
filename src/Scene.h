@@ -10,6 +10,6 @@ public:
     std::vector< std::unique_ptr<GameObject> > objects;
 
 public:
-    GameObject* createGameObject( const char* name, Transform* parent = nullptr );
+    GameObject& createGameObject( const char* name, Transform* parent = nullptr );
 
 };
