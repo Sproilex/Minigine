@@ -1,11 +1,19 @@
 #include "Game.h"
 #include <iostream>
 #include <memory>
+#include "SceneState.h"
+#include "SceneDeserializer.h"
 #include "./components/ObjectMover.h"
 
 int Game::Init( GameOptions& options ){
 
-    options.Headless = true;
+    if( !options.ScenePath.empty() ){
+
+        SceneDeserializer deserializer;
+        SceneState state;
+        deserializer.DeserializeFromFile( options.ScenePath, state );
+
+    }
 
     return 1;
 

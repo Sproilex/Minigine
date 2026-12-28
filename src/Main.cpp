@@ -6,11 +6,9 @@
 
 int main( int argC, char* argv[] ){
 
-    std::optional<GameOptions> options = CommandParser::TryParseCommandsToGameOptions(argC, argv);
+    auto options = CommandParser::TryParseCommandsToGameOptions(argC, argv);
 
     if( !options.has_value() ) return -1;
-
-    std::cout << "Option: " << options.value().ScenePath;
 
     Game game;
 
