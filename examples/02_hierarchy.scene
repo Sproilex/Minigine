@@ -1,0 +1,21 @@
+# Hierarchy: a three-level parent chain where every level matters.
+# Covers: FR-7 (world position and rotation through the parent chain).
+# Positions below are local to the parent; the printed tree shows world values.
+#
+# Expected at t=5:
+#   Sun     (0.00,  0.00)  90.0 deg
+#   Planet  (0.00, 10.00) 270.0 deg   (90 from Sun + 180 of its own)
+#   Moon    (0.00,  8.00) 270.0 deg   (has no components of its own)
+
+object Sun
+  position 0 0
+  component Rotator speed=18
+
+object Planet
+  parent Sun
+  position 10 0
+  component Rotator speed=36
+
+object Moon
+  parent Planet
+  position 2 0

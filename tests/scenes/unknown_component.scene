@@ -1,0 +1,5 @@
+# Expect exit code 2, error at line 5: unknown component "Movr"
+
+object Ship
+  position 0 0
+  component Movr vx=1 vy=0

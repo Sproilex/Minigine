@@ -1,0 +1,65 @@
+# Space battle: every component type working together.
+# Covers: spawners on moving children, the max-alive cap, a prefab that itself
+#         spawns, followers inside prefabs, and a target that dies mid-run.
+
+# --- Enemy ------------------------------------------------------------------
+
+object Mothership
+  position 12 8
+  component Mover vx=-0.5 vy=0
+  component Lifetime seconds=3.3
+
+object ShieldRing
+  parent Mothership
+  component Rotator speed=60
+
+object Antenna
+  parent ShieldRing
+  position 1.5 0
+
+# --- Prefabs ----------------------------------------------------------------
+
+prefab Bullet
+  component Mover vx=0 vy=8
+  component Lifetime seconds=1.2
+
+# Missiles in flight at t=3.3 each report a lost target. Missiles launched
+# later never had a live target: they must report it once too, not crash.
+prefab Missile
+  component Follower target=Mothership speed=4
+  component Lifetime seconds=4
+
+prefab Spark
+  component Mover vx=0 vy=-1
+  component Lifetime seconds=0.3
+
+# A spawned object that spawns others. Sparks outlive the decoy they came from.
+prefab Decoy
+  component Mover vx=1 vy=0
+  component Lifetime seconds=1.7
+  component Spawner prefab=Spark every=0.2 max=2
+
+# --- Player -----------------------------------------------------------------
+
+object Station
+  position 0 0
+  component Rotator speed=30
+
+# Lifetime 1.2 / every 0.25 would allow about 5 bullets: max=3 is what limits it.
+object LeftTurret
+  parent Station
+  position -2 0
+  component Spawner prefab=Bullet every=0.25 max=3
+
+object RightTurret
+  parent Station
+  position 2 0
+  component Spawner prefab=Missile every=0.7 max=5
+
+object DecoyLauncher
+  position -5 -3
+  component Spawner prefab=Decoy every=1.1 max=2
+
+object Wingman
+  position -8 4
+  component Follower target=Station speed=1.5

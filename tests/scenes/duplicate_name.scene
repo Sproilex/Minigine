@@ -1,0 +1,10 @@
+# Expect exit code 2, error at line 9: name "Ship" is already used (line 3)
+
+object Ship
+  position 0 0
+
+object Drone
+  position 5 5
+
+object Ship
+  position 10 0

@@ -1,0 +1,14 @@
+# Simple: two independent objects, no parents, no spawning.
+# Covers: Mover, Rotator, comments, blank lines.
+#
+# Expected at t=5:
+#   Ball      (5.00, 2.50)   0.0 deg
+#   Windmill  (5.00, 5.00) 225.0 deg
+
+object Ball
+  position 0 0
+  component Mover vx=1 vy=0.5
+
+object Windmill
+  position 5 5
+  component Rotator speed=45

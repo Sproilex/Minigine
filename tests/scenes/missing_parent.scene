@@ -1,0 +1,8 @@
+# Expect exit code 2, error at line 7: parent "Shipp" does not exist
+
+object Ship
+  position 0 0
+
+object Cannon
+  parent Shipp
+  position 1 0

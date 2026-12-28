@@ -1,0 +1,40 @@
+# Lost target: valid scene, but things go wrong while it runs.
+# Covers: FR-5, FR-6 (destroying a parent destroys its descendants),
+#         FR-10 (followers detect a destroyed target).
+#
+# Expected:
+#   t=2.5   Carrier expires and takes Turret and Radar with it.
+#           Printed exactly once each:
+#             Escort lost target Carrier
+#             Hunter lost target Radar
+#   t=5     alive=3 destroyed=3. Escort and Hunter no longer move.
+#           Shadow keeps running, because its target (Hunter) still exists.
+
+object Carrier
+  position 0 0
+  component Mover vx=1 vy=0
+  component Lifetime seconds=2.5
+
+# Expires in the same step as its parent: must still count as one destroy.
+object Turret
+  parent Carrier
+  position 0 1
+  component Lifetime seconds=2.5
+
+object Radar
+  parent Turret
+  position 0 1
+
+# Fast enough to catch Carrier: must not overshoot or jitter around it.
+object Escort
+  position -3 0
+  component Follower target=Carrier speed=3
+
+# Targets a grandchild, which is only destroyed through its ancestors.
+object Hunter
+  position 10 10
+  component Follower target=Radar speed=1
+
+object Shadow
+  position 12 10
+  component Follower target=Hunter speed=0.5

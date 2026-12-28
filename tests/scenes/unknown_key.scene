@@ -1,0 +1,5 @@
+# Expect exit code 2, error at line 5: Mover has no key "vz"
+
+object Ship
+  position 0 0
+  component Mover vx=1 vz=3

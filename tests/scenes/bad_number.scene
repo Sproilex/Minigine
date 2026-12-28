@@ -1,0 +1,6 @@
+# Expect exit code 2, error at line 6: "90deg" is not a number
+# std::stof would accept this as 90, so check the whole token is consumed.
+
+object Ship
+  position 0 0
+  component Rotator speed=90deg

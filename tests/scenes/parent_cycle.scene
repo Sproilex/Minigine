@@ -1,0 +1,9 @@
+# Expect exit code 2, error at line 6 or 9: parent cycle A -> B -> A
+# Not listed in FR-12, but NF-14 applies: walking this parent chain to compute
+# a world position would never end.
+
+object A
+  parent B
+
+object B
+  parent A

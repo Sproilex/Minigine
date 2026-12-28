@@ -1,0 +1,9 @@
+# Expect exit code 2, error at line 9: prefab "Rocket" does not exist
+# It must fail at load time, not when the first spawn is due.
+
+prefab Bullet
+  component Mover vx=0 vy=5
+
+object Ship
+  position 0 0
+  component Spawner prefab=Rocket every=0.5 max=20
