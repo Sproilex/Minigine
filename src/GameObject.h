@@ -1,6 +1,5 @@
 #pragma once
 
-#include "Component.h"
 #include "Transform.h"
 
 #include <vector>
@@ -10,6 +9,7 @@
 #include <type_traits>
 
 class Scene;
+class Component;
 
 class GameObject{
 
@@ -20,6 +20,7 @@ private:
     std::string m_name;
 
 public:
+    GameObject( const char* name = "New Gameobject");
     GameObject( Scene* owner, const char* name = "New Gameobject", Transform* parent = nullptr );
 
     std::string& getName();

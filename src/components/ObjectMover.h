@@ -5,6 +5,8 @@
 #include <memory>
 #include "../Vector3.h"
 
+class Component;
+
 class ObjectMover : public Component{
 
 private:

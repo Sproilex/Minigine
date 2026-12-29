@@ -1,6 +1,8 @@
 #include "GameObject.h"
 #include <iostream>
 
+GameObject::GameObject( const char* name ) : GameObject( nullptr, name ) {}
+
 GameObject::GameObject( Scene* owner, const char* name, Transform* parent ) :
     m_sceneOwner(owner),m_transform(Transform(this, parent)), m_name(name)
 {

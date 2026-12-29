@@ -1,5 +1,6 @@
 #include "SceneDeserializer.h"
 
+#include "GameObject.h"
 #include <fstream>
 #include <algorithm>
 
@@ -10,6 +11,8 @@ bool SceneDeserializer::DeserializeFromFile( const std::string& filePath, SceneS
 
     if( !file ) return false;
 
+    int GOContextBlock = -1;
+
     std::string line;
     while( std::getline(file, line) ){
 
@@ -17,6 +20,23 @@ bool SceneDeserializer::DeserializeFromFile( const std::string& filePath, SceneS
         
         std::vector<std::string_view> tokens;
         GetLineData( line, tokens );
+
+        if( tokens.size() == 0 ){
+            GOContextBlock = -1;
+            continue;
+        }
+
+        auto IDToken = tokens[0];
+        if( IDToken == "prefab" || IDToken == "object" ){ //New Block
+
+            const char* GOName = tokens[1].data(); 
+            GOContextBlock = outScene.InsertGameObject( std::move( GameObject( GOName ) ) );
+
+        }else if( GOContextBlock != -1 ){ //Probably an addition to a GO, so only valid if inside a block
+
+            
+
+        }
 
         tokens.clear(); //Clear vector but keep reserve memory space
 
@@ -30,8 +50,6 @@ void SceneDeserializer::GetLineData( std::string_view line, std::vector<std::str
  
     std::size_t start = 0;
     std::size_t end = 0;
-
-    std::cout << "===" << std::endl;
 
     while( true){
 
@@ -48,9 +66,5 @@ void SceneDeserializer::GetLineData( std::string_view line, std::vector<std::str
         if( isLastToken ) break;
 
     }
-
-    for( auto eachToken : out ){
-        std::cout << "Token: " << eachToken << std::endl;
-    }
-
+    
 }
