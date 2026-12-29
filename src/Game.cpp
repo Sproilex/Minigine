@@ -22,9 +22,6 @@ int Game::Init( GameOptions& options ){
 
 int Game::Start(){
 
-    GameObject& myObj = scene.createGameObject("Testing");
-    myObj.AddComponent<ObjectMover>(Vector3{5, 2, 0});
-
     for( auto& eachGO : scene.objects ){
         eachGO.get()->Start();
     }

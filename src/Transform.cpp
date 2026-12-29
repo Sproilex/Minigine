@@ -12,10 +12,6 @@ Transform& Transform::GetParent(){
     return *this->m_parent;
 }
 
-void Transform::SetParent( Transform* parent ){
-    this->m_parent = parent;
-}
-
 void Transform::SetPosition( const Vector3& newPosition ){
 
     this->m_position = newPosition;

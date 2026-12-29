@@ -13,5 +13,6 @@ private:
     
 public:
     int InsertGameObject( GameObject&& object );
+    GameObject* GetGameObject( std::size_t at );
 
 };

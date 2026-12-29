@@ -7,10 +7,11 @@ class GameObject;
 class Component{
     
 private:
-    GameObject* m_gameobject;
+    GameObject* m_gameobject = nullptr;
 
 public:
 
+    Component() = default;
     Component( GameObject* owner );
 
     virtual void Awake(){

@@ -27,6 +27,7 @@ public:
     void SetName( std::string& name );
 
     Transform& getTransform();
+    void setTransform( Transform& newTransform );
 
     virtual void Awake();
 

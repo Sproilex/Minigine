@@ -6,9 +6,9 @@
 #   Windmill  (5.00, 5.00) 225.0 deg
 
 object Ball
-  position 0 0
+  transform x=0 y=0 z=0
   component Mover vx=1 vy=0.5
 
 object Windmill
-  position 5 5
+  transform x=5 y=5 z=0 x=0 y=0 z=1 w=0
   component Rotator speed=45

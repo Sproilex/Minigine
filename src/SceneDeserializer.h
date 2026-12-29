@@ -4,6 +4,8 @@
 #include <string>
 #include <vector>
 #include "SceneState.h"
+#include <optional>
+#include <utility>
 
 //object Ball
 //  position 0 0
@@ -14,6 +16,6 @@ class SceneDeserializer{
 public:
 
     bool DeserializeFromFile( const std::string& filePath, SceneState& outScene );
-    void GetLineData( std::string_view line, std::vector<std::string_view>& out );
+    static void GetLineData( std::string_view line, std::vector<std::string_view>& out );
 
 };

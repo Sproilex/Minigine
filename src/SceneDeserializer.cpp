@@ -1,8 +1,12 @@
 #include "SceneDeserializer.h"
 
+#include "iostream"
 #include "GameObject.h"
 #include <fstream>
 #include <algorithm>
+#include <unordered_map>
+#include <charconv>
+#include "Serialization/SerializableComponentFactory.h"
 
 bool SceneDeserializer::DeserializeFromFile( const std::string& filePath, SceneState& outScene ){
 
@@ -34,7 +38,9 @@ bool SceneDeserializer::DeserializeFromFile( const std::string& filePath, SceneS
 
         }else if( GOContextBlock != -1 ){ //Probably an addition to a GO, so only valid if inside a block
 
-            
+            GameObject* targetRes = outScene.GetGameObject( GOContextBlock );
+            SerializableComponent* serializer = BuildSerializableComponent( IDToken.data() );   
+            if( serializer != nullptr ) serializer->Deserialize( tokens.begin() + 1, tokens.end(), *targetRes );
 
         }
 

@@ -13,6 +13,10 @@ Transform& GameObject::getTransform(){
     return this->m_transform;
 }
 
+void GameObject::setTransform( Transform& newTransform ){
+    this->m_transform = newTransform;
+}
+
 std::string& GameObject::getName(){
     return this->m_name;
 }

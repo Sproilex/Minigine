@@ -13,6 +13,7 @@ private:
     Vector3 m_scale;
 
 public:
+    Transform() = default;
     Transform( GameObject* owner );
     Transform( GameObject* owner, Transform* parent );
 
@@ -22,6 +23,5 @@ public:
     Vector3& GetPosition();
 
     Transform& GetParent();
-    void SetParent( Transform* parent );
 
 };
