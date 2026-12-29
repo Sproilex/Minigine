@@ -21,6 +21,7 @@ public:
 
     Vector3& GetPosition();
 
-    Transform& getParent();
+    Transform& GetParent();
+    void SetParent( Transform* parent );
 
 };

@@ -23,6 +23,7 @@ public:
     GameObject( Scene* owner, const char* name = "New Gameobject", Transform* parent = nullptr );
 
     std::string& getName();
+    void SetName( std::string& name );
 
     Transform& getTransform();
 
