@@ -19,6 +19,8 @@ private:
     Transform m_transform;
     std::string m_name;
 
+    bool m_isInitialized;
+
 public:
     GameObject( const char* name = "New Gameobject");
     GameObject( Scene* owner, const char* name = "New Gameobject", Transform* parent = nullptr );

@@ -33,11 +33,14 @@ void GameObject::Awake(){
 }
 
 void GameObject::Start(){
+    m_isInitialized = true;
     for( auto& component : m_components )
             component.get()->Start();
 }
 
 void GameObject::Update(){
+    if( !m_isInitialized ) Start();
+
     for( auto& component : m_components )
             component.get()->Update();
 }

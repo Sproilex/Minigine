@@ -24,10 +24,6 @@ int Game::Init( GameOptions& options ){
 
 int Game::Start(){
 
-    for( auto& eachGO : scene.objects ){
-        eachGO.get()->Start();
-    }
-
     return 1;
 
 }

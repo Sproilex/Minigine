@@ -14,7 +14,7 @@ GameObject& Scene::createGameObject( const char* name, Transform* parent){
 
 void Scene::RegisterGameObject( GameObject* GO ){
 
-    this->objects.push_back( std::make_unique<GameObject> (std::move(GO)));
+    this->objects.push_back( std::unique_ptr<GameObject>( GO ) );
     GO->SetSceneOwner( this );
     GO->Awake();
 
