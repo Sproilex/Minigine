@@ -13,6 +13,7 @@ private:
     Vector3 m_speed;
 
 public:
+    ObjectMover() = default;
     ObjectMover( GameObject* owner, float speed ): Component(owner), m_speed(speed){}
     ObjectMover( GameObject* owner, const Vector3& speed  ): Component(owner), m_speed(speed){}
 
