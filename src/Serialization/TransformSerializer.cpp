@@ -3,26 +3,26 @@
 
 #include "../GameObject.h"
 
-
 bool TransformSerializer::SetParam( std::string_view key, std::string_view val ){
-
-    if( key != "x" && key != "y" && key != "z" && key != "w" ) return false;
 
     float out;
     auto [ptr, ec] = std::from_chars( val.data(), val.data() + val.size(), out);
 
     if( ec != std::errc{} ) return false;
 
-    if( !isPosSet ){
+    if      ( key == "px" ) pos.x = out;
+    else if ( key == "py" ) pos.y = out;
+    else if ( key == "pz" ) pos.z = out;
 
-        if      ( key == "x" ) m_Transform.GetPosition().x = out;
-        else if ( key == "y" ) m_Transform.GetPosition().y = out;
-        else if ( key == "z" ) m_Transform.GetPosition().z = out;
-        else std::cerr << "Unknown position key: " << key << '\n';
+    else if ( key == "sx" ) scale.x = out;
+    else if ( key == "sy" ) scale.y = out;
+    else if ( key == "sz" ) scale.z = out;
 
-        if ( key == "z" ) isPosSet = true;
-
-    }
+    else if ( key == "rx" ) rot.x = out;
+    else if ( key == "ry" ) rot.y = out;
+    else if ( key == "rz" ) rot.z = out;
+    else if ( key == "rw" ) rot.z = out;
+    else return false;
 
     return true;
 
@@ -31,7 +31,9 @@ bool TransformSerializer::SetParam( std::string_view key, std::string_view val )
 
 bool TransformSerializer::OnDeserializationEnds(){
 
-    m_Target->getTransform().SetPosition( m_Transform.GetPosition() );
+    m_Target->GetTransform().SetPosition( pos );
+    m_Target->GetTransform().SetRotation( rot );
+    m_Target->GetTransform().SetScale( scale );
     return true;
 
 }

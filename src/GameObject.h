@@ -15,7 +15,7 @@ class GameObject{
 
 private:
     Scene* m_sceneOwner;
-    std::vector<std::unique_ptr<Component>> _components;
+    std::vector<std::unique_ptr<Component>> m_components;
     Transform m_transform;
     std::string m_name;
 
@@ -23,10 +23,10 @@ public:
     GameObject( const char* name = "New Gameobject");
     GameObject( Scene* owner, const char* name = "New Gameobject", Transform* parent = nullptr );
 
-    std::string& getName();
+    std::string& GetName();
     void SetName( std::string& name );
 
-    Transform& getTransform();
+    Transform& GetTransform();
     void setTransform( Transform& newTransform );
 
     virtual void Awake();
@@ -43,7 +43,7 @@ public:
         auto component = std::make_unique<T>( this, std::forward<Args>(args)... );
 
         T& ref = *component;
-        _components.push_back( std::move(component) );
+        m_components.push_back( std::move(component) );
 
         return ref;
 

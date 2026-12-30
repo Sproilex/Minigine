@@ -14,13 +14,20 @@ private:
 
 public:
     Transform() = default;
-    Transform( GameObject* owner );
-    Transform( GameObject* owner, Transform* parent );
+    Transform( GameObject* owner, Transform* parent = nullptr );
 
     void SetPosition( const Vector3& newPosition );
     void SetPosition( float x, float y, float z );
 
+    void SetScale( const Vector3& newScale );
+    void SetScale( float x, float y, float z );
+
+    void SetRotation( const Quaternion& newRotation );
+    void SetRotation( float x, float y, float z, float w );
+
     Vector3& GetPosition();
+    Vector3& GetScale();
+    Quaternion& GetRotation();
 
     Transform& GetParent();
 

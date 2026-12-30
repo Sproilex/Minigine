@@ -5,12 +5,12 @@
 
 void ObjectMover::Update(){
 
-    Vector3 pos = Vector3(this->getGameObject().getTransform().GetPosition());
+    Vector3 pos = Vector3(this->GetGameObject().GetTransform().GetPosition());
 
     pos += m_speed;
 
-    this->getGameObject().getTransform().SetPosition( pos );
+    this->GetGameObject().GetTransform().SetPosition( pos );
 
-    std::cout << "Object " << this->getGameObject().getName() << " moved to X " << pos.x << std::endl;
+    std::cout << "Object " << this->GetGameObject().GetName() << " moved to X " << pos.x << std::endl;
 
 }

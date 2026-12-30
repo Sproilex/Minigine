@@ -5,6 +5,10 @@
 Component::Component(GameObject* owner) : m_gameobject(owner){
 }
 
-GameObject& Component::getGameObject(){
+void Component::SetGameObject( GameObject* newOwner ){
+    this->m_gameobject = newOwner;
+}
+
+GameObject& Component::GetGameObject(){
     return *this->m_gameobject;
 }

@@ -24,6 +24,7 @@ public:
     virtual void Update(){
     }
 
-    GameObject& getGameObject();
+    void SetGameObject( GameObject* newOwner );
+    GameObject& GetGameObject();
 
 };

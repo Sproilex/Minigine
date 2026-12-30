@@ -1,13 +1,15 @@
 #pragma once
 
 #include "SerializableComponent.h"
-#include "../Transform.h"
+
+#include "../Vector3.h"
+#include "../Quaternion.h"
 
 class TransformSerializer : public SerializableComponent{
 
 private:
-    Transform m_Transform;  
-    bool isPosSet, isRotSet, isScalSet = false;
+    Vector3 pos, scale;
+    Quaternion rot;
 
 public:
 

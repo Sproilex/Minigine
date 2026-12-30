@@ -2,10 +2,10 @@
 
 #include "GameObject.h"
 
-int SceneState::InsertGameObject( GameObject&& object ){
+GameObject* SceneState::InsertGameObject( GameObject&& object ){
 
     this->m_GameObject.push_back( std::move(object) );
-    return this->m_GameObject.size() - 1;
+    return &this->m_GameObject.at( this->m_GameObject.size() - 1 );
 
 }
 

@@ -15,7 +15,7 @@ bool SceneDeserializer::DeserializeFromFile( const std::string& filePath, SceneS
 
     if( !file ) return false;
 
-    int GOContextBlock = -1;
+    GameObject* currCtx = nullptr;
 
     std::string line;
     while( std::getline(file, line) ){
@@ -26,7 +26,7 @@ bool SceneDeserializer::DeserializeFromFile( const std::string& filePath, SceneS
         GetLineData( line, tokens );
 
         if( tokens.size() == 0 ){
-            GOContextBlock = -1;
+            currCtx = nullptr;
             continue;
         }
 
@@ -34,13 +34,12 @@ bool SceneDeserializer::DeserializeFromFile( const std::string& filePath, SceneS
         if( IDToken == "prefab" || IDToken == "object" ){ //New Block
 
             const char* GOName = tokens[1].data(); 
-            GOContextBlock = outScene.InsertGameObject( std::move( GameObject( GOName ) ) );
+            currCtx = outScene.InsertGameObject( std::move( GameObject( GOName ) ) );
 
-        }else if( GOContextBlock != -1 ){ //Probably an addition to a GO, so only valid if inside a block
+        }else if( currCtx != nullptr ){ //Probably an addition to a GO, so only valid if inside a block
 
-            GameObject* targetRes = outScene.GetGameObject( GOContextBlock );
             SerializableComponent* serializer = BuildSerializableComponent( IDToken.data() );   
-            if( serializer != nullptr ) serializer->Deserialize( tokens.begin() + 1, tokens.end(), *targetRes );
+            if( serializer != nullptr ) serializer->Deserialize( tokens.begin() + 1, tokens.end(), *currCtx );
 
         }
 

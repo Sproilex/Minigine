@@ -9,7 +9,7 @@ GameObject::GameObject( Scene* owner, const char* name, Transform* parent ) :
     std::cout << "Gameobject created with name " << name << std::endl;
 }
 
-Transform& GameObject::getTransform(){
+Transform& GameObject::GetTransform(){
     return this->m_transform;
 }
 
@@ -17,7 +17,7 @@ void GameObject::setTransform( Transform& newTransform ){
     this->m_transform = newTransform;
 }
 
-std::string& GameObject::getName(){
+std::string& GameObject::GetName(){
     return this->m_name;
 }
 
@@ -28,16 +28,16 @@ void GameObject::SetName( std::string& name ){
 }
 
 void GameObject::Awake(){
-    for( auto& component : _components )
+    for( auto& component : m_components )
             component.get()->Awake();
 }
 
 void GameObject::Start(){
-    for( auto& component : _components )
+    for( auto& component : m_components )
             component.get()->Start();
 }
 
 void GameObject::Update(){
-    for( auto& component : _components )
+    for( auto& component : m_components )
             component.get()->Update();
 }
