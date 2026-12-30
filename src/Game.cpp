@@ -13,6 +13,8 @@ int Game::Init( GameOptions& options ){
         SceneState state;
         deserializer.DeserializeFromFile( options.ScenePath, state );
 
+        state.LoadIntoScene( this->scene );
+
     }
 
     return 1;

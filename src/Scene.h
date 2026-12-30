@@ -11,5 +11,6 @@ public:
 
 public:
     GameObject& createGameObject( const char* name, Transform* parent = nullptr );
+    void RegisterGameObject( GameObject* GO );
 
 };

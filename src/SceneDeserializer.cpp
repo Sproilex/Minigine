@@ -47,6 +47,8 @@ bool SceneDeserializer::DeserializeFromFile( const std::string& filePath, SceneS
 
     }
 
+    file.close();
+
     return true;
 
 }

@@ -1,18 +1,23 @@
 #include "SceneState.h"
 
 #include "GameObject.h"
+#include "Scene.h"
 
 GameObject* SceneState::InsertGameObject( GameObject&& object ){
 
-    this->m_GameObject.push_back( std::move(object) );
-    return &this->m_GameObject.at( this->m_GameObject.size() - 1 );
+    this->m_GameObject.push_back( std::make_unique<GameObject>( std::move(object) ) );
+    return this->m_GameObject.at( this->m_GameObject.size() - 1 ).get();
 
 }
 
-GameObject* SceneState::GetGameObject( std::size_t at ){
+bool SceneState::LoadIntoScene( Scene& target ){
 
-    if( at >= this->m_GameObject.size() ) return nullptr;
+    // target.objects = this->m_GameObject; // Avoiding this to avoid double O(n) loop
 
-    return &this->m_GameObject[ static_cast<int>(at) ];
+    for( const auto& ptr : target.objects ){
+        target.RegisterGameObject( ptr.get() );
+    }
+
+    return true;
 
 }

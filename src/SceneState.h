@@ -1,18 +1,20 @@
 #pragma once
 
 #include <vector>
+#include <memory>
 
 class GameObject;
+class Scene;
 
 struct SceneState{
 
 public:
     bool test;
 private:
-    std::vector<GameObject> m_GameObject;
+    std::vector<std::unique_ptr<GameObject>> m_GameObject;
     
 public:
     GameObject* InsertGameObject( GameObject&& object );
-    GameObject* GetGameObject( std::size_t at );
+    bool LoadIntoScene( Scene& target );
 
 };

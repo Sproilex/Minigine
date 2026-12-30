@@ -41,3 +41,7 @@ void GameObject::Update(){
     for( auto& component : m_components )
             component.get()->Update();
 }
+
+void GameObject::SetSceneOwner( Scene* scene ){
+    this->m_sceneOwner = scene;
+}
