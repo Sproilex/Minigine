@@ -49,3 +49,7 @@ Vector3& Transform::GetPosition(){
 Vector3& Transform::GetScale(){
     return this->m_scale;
 }
+
+Quaternion& Transform::GetRotation(){
+    return this->m_rotation;
+}
