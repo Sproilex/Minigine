@@ -48,3 +48,12 @@ void GameObject::Update(){
 void GameObject::SetSceneOwner( Scene* scene ){
     this->m_sceneOwner = scene;
 }
+
+void GameObject::Destroy(){
+
+    if( m_PendingDestroy ) return; //Critical to avoid Destroying loop
+
+    m_PendingDestroy = true;
+
+
+}

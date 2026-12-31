@@ -16,10 +16,23 @@ class Game{
 
     Scene scene;
 
+private:
+    float m_deltaTime;
+
 public:
+
+    static Game* Instance(){
+        static Game* instance = new Game();
+        return instance;
+    }
+
     int Init( GameOptions& options );
     int Start(); 
     int Loop();
     int Stop();
+
+    float GetDeltaTime(){
+        return m_deltaTime;
+    }
 
 };

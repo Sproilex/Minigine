@@ -14,8 +14,8 @@ bool SceneState::LoadIntoScene( Scene& target ){
 
     // target.objects = this->m_GameObject; // Avoiding this to avoid double O(n) loop
 
-    for( const auto& ptr : target.objects ){
-        target.RegisterGameObject( ptr.get() );
+    for( const auto& ptr : target.Objects ){
+        target.RegisterGameObject( ptr.second.get() );
     }
 
     return true;

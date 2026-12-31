@@ -155,3 +155,14 @@ Errors go to stderr, never to stdout.
 - **T-2** — Golden-output tests: run each scene in `examples/` with `--headless --seconds 5 --seed 1` and compare stdout with a stored expected file. (Step-time numbers are excluded from the comparison.)
 - **T-3** — Scene-error tests: one broken file per FR-12 case; check exit code 2, and that `file:line` appears in stderr.
 - **T-4** — A benchmark target that prints the NF-8 to NF-11 measurements.
+
+## 8. TODO
+
+- **1** - Solve Parent scene deserialization
+- **2** - Implement ObjectFollower
+- **3** - Implement ObjectSpawner
+- **4** - Implement ObjectLifetime
+- **4** - Improve References between GameObjects to allow destroy objects
+- **5** - Implement Search by Name on Scene
+- **6** - Implement Destroy logic
+- **7** - Implement Child storage in GameObjects for removal on Destroy logic

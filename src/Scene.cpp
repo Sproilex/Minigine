@@ -14,8 +14,21 @@ GameObject& Scene::createGameObject( const char* name, Transform* parent){
 
 void Scene::RegisterGameObject( GameObject* GO ){
 
-    this->objects.push_back( std::unique_ptr<GameObject>( GO ) );
+    Objects.emplace(GO->GetName(), std::unique_ptr<GameObject>( GO ));
     GO->SetSceneOwner( this );
     GO->Awake();
+
+}
+
+void Scene::UnRegisterGameObject( const char* GOName ){
+
+    auto GOIdx = Objects.extract( GOName );
+
+    if( GOIdx.empty() ) return;
+
+    auto GO = std::move(GOIdx.mapped());
+
+    GO->Destroy();
+    
 
 }

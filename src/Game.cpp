@@ -30,8 +30,8 @@ int Game::Start(){
 
 int Game::Loop(){
 
-    for( auto& eachGO : scene.objects ){
-        eachGO.get()->Update();
+    for( auto& eachGO : scene.Objects ){
+        eachGO.second.get()->Update();
     }
 
     return 0;

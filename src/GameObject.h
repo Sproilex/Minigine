@@ -17,9 +17,10 @@ private:
     Scene* m_sceneOwner;
     std::vector<std::unique_ptr<Component>> m_components;
     Transform m_transform;
-    std::string m_name;
+    std::string m_name; 
 
     bool m_isInitialized;
+    bool m_PendingDestroy;
 
 public:
     GameObject( const char* name = "New Gameobject");
@@ -52,5 +53,7 @@ public:
         return ref;
 
     }
+
+    void Destroy();
 
 };
