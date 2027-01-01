@@ -159,7 +159,7 @@ Errors go to stderr, never to stdout.
 ## 8. TODO
 
 - Solve Parent scene deserialization
-- Implement ObjectFollower
+<!-- - Implement ObjectFollower -->
 - Implement ObjectSpawner
 <!-- - **4** - Implement ObjectLifetime -->
 <!-- - **5** - Implement Search by Name on Scene -->
