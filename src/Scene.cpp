@@ -36,3 +36,13 @@ void Scene::UnRegisterGameObject( const char* GOName ){
     
 
 }
+
+GameObject* Scene::FindGameObjectByName( std::string_view name ){
+
+    auto it = Objects.find( name );
+
+    if( it == Objects.end() ) return nullptr;
+
+    return it->second.get();
+
+}

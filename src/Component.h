@@ -6,7 +6,7 @@ class GameObject;
 
 class Component{
     
-private:
+protected:
     GameObject* m_gameobject = nullptr;
 
 public:

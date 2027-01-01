@@ -5,6 +5,7 @@
 #include <unordered_map>
 #include <memory>
 #include "Utils/StringHash.h"
+#include <string>
 
 class Scene{
 
@@ -16,4 +17,6 @@ public:
     void RegisterGameObject( GameObject* GO );
 
     void UnRegisterGameObject( const char* GOName );
+
+    GameObject* FindGameObjectByName( std::string_view name );
 };

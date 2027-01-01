@@ -161,8 +161,7 @@ Errors go to stderr, never to stdout.
 - **1** - Solve Parent scene deserialization
 - **2** - Implement ObjectFollower
 - **3** - Implement ObjectSpawner
-- **4** - Implement ObjectLifetime
-- **4** - Improve References between GameObjects to allow destroy objects
-- **5** - Implement Search by Name on Scene
-- **6** - Implement Destroy logic
+<!-- - **4** - Implement ObjectLifetime -->
+<!-- - **5** - Implement Search by Name on Scene -->
+<!-- - **6** - Implement Destroy logic -->
 - **7** - Implement Child storage in GameObjects for removal on Destroy logic

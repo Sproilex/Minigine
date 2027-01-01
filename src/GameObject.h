@@ -27,6 +27,7 @@ public:
     GameObject( Scene* owner, const char* name = "New Gameobject", Transform* parent = nullptr );
 
     void SetSceneOwner( Scene* scene );
+    Scene* GetSceneOwner(){ return m_sceneOwner; };
 
     std::string& GetName();
     void SetName( std::string& name );
