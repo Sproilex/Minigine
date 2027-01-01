@@ -1,5 +1,5 @@
 #include "ObjectSpawner.h"
-#include "Scene.h"
+#include "../Scene.h"
 #include "../Game.h"
 
 void ObjectSpawner::Start(){
@@ -12,7 +12,7 @@ void ObjectSpawner::Start(){
 
 void ObjectSpawner::Update(){
 
-    if( m_target == nullptr ) return;
+    if( !m_target ) return;
 
     m_counter -= Game::Instance()->GetDeltaTime();
 
