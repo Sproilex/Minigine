@@ -1,5 +1,5 @@
 #include "ObjectLifetime.h"
-#include "Game.h"
+#include "../Game.h"
 
 void ObjectLifetime::Update(){
 

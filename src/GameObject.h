@@ -34,11 +34,11 @@ public:
     Transform& GetTransform();
     void setTransform( Transform& newTransform );
 
-    virtual void Awake();
+    void Awake();
 
-    virtual void Start();
+    void Start();
 
-    virtual void Update();
+    void Update();
 
     template< typename T, typename... Args >
     T& AddComponent(Args&&... args){

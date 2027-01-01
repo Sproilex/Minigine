@@ -1,4 +1,5 @@
 #include "GameObject.h"
+#include "Scene.h"
 #include <iostream>
 
 GameObject::GameObject( const char* name ) : GameObject( nullptr, name ) {}
@@ -54,6 +55,6 @@ void GameObject::Destroy(){
     if( m_PendingDestroy ) return; //Critical to avoid Destroying loop
 
     m_PendingDestroy = true;
-
+    m_sceneOwner->UnRegisterGameObject( m_name.data() );
 
 }

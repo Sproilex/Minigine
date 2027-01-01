@@ -29,6 +29,10 @@ void Scene::UnRegisterGameObject( const char* GOName ){
     auto GO = std::move(GOIdx.mapped());
 
     GO->Destroy();
+
+    GameObject* GOptr = GO.release();
+
+    delete GOptr;
     
 
 }
