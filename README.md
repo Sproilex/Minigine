@@ -158,10 +158,11 @@ Errors go to stderr, never to stdout.
 
 ## 8. TODO
 
-- **1** - Solve Parent scene deserialization
-- **2** - Implement ObjectFollower
-- **3** - Implement ObjectSpawner
+- Solve Parent scene deserialization
+- Implement ObjectFollower
+- Implement ObjectSpawner
 <!-- - **4** - Implement ObjectLifetime -->
 <!-- - **5** - Implement Search by Name on Scene -->
 <!-- - **6** - Implement Destroy logic -->
-- **7** - Implement Child storage in GameObjects for removal on Destroy logic
+- Implement Child storage in GameObjects for removal on Destroy logic
+- Create "Prefab" Logic (Non-Instantiated templates)
