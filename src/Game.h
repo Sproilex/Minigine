@@ -35,4 +35,6 @@ public:
         return m_deltaTime;
     }
 
+    Scene* GetCurrentScene();
+
 };

@@ -2,11 +2,12 @@
 
 #include "../Component.h"
 #include "../GameObject.h"
+#include "../GameObjectRef.h"
 
 class ObjectFollower: public Component{
 
     private:
-        GameObject* m_target = nullptr;
+        GameObjectRef m_target;
         const char* m_targetName;
         float m_speed;
 

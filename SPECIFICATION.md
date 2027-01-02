@@ -166,4 +166,4 @@ Errors go to stderr, never to stdout.
 <!-- - **6** - Implement Destroy logic -->
 - Implement Child storage in GameObjects for removal on Destroy logic
 - Create "Prefab" Logic (Non-Instantiated templates)
-- Need to Improve reference management between GameObjects to avoid dangling refs
+<!-- - Need to Improve reference management between GameObjects to avoid dangling refs -->

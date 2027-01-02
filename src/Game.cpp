@@ -30,8 +30,12 @@ int Game::Start(){
 
 int Game::Loop(){
 
-    for( auto& eachGO : scene.Objects ){
-        eachGO.second.get()->Update();
+    Scene::InstanceIterator start;
+    Scene::InstanceIterator end;
+    scene.GetInstances( start, end );
+
+    for( auto i = start; i < end; i++ ){
+        i->get()->instance->Update();
     }
 
     return 0;
@@ -42,4 +46,8 @@ int Game::Stop(){
 
     return 1;
 
+}
+
+Scene* Game::GetCurrentScene(){
+    return &this->scene;
 }
